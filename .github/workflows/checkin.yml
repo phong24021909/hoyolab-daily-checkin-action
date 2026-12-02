@@ -2,7 +2,7 @@ name: HoYoLAB Daily Check-in
 on:
   workflow_dispatch:
   schedule:
-    - cron: '10 0 * * *' # Tự động chạy lúc 07:10 sáng giờ Việt Nam mỗi ngày
+    - cron: '10 0 * * *'
 
 jobs:
   checkin:
