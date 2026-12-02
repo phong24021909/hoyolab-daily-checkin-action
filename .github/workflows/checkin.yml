@@ -1,1 +1,15 @@
+name: HoYoLAB Daily Check-in
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 0 * * *' # Tự động chạy lúc 07:10 sáng giờ Việt Nam mỗi ngày
 
+jobs:
+  checkin:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check-in HoYoLAB
+        uses: codemasher/hoyolab-daily-checkin-action@v1
+        with:
+          ltuid: ${{ secrets.LTUID }}
+          ltoken: ${{ secrets.LTOKEN }}
