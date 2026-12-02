@@ -8,8 +8,9 @@ jobs:
   checkin:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - name: Check-in HoYoLAB
-        uses: codemasher/hoyolab-daily-checkin-action@v1
+        uses: ./
         with:
           ltuid: ${{ secrets.LTUID }}
           ltoken: ${{ secrets.LTOKEN }}
