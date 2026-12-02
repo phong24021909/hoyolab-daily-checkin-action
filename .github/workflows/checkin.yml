@@ -10,7 +10,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Check-in HoYoLAB
+        id: hoyolab
         uses: ./
         with:
           cookie: ${{ secrets.COOKIE }}
           genshin: true
+
+      - name: Send Telegram Notification
+        if: always()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ "$STATUS" = "success" ]; then
+            TEXT="✅ *Điểm danh Genshin Impact thành công!* (HoYoLAB Daily Check-in)"
+          else
+            TEXT="❌ *Điểm danh HoYoLAB thất bại!* Kiểm tra lại cookie hoặc log trên GitHub Actions."
+          fi
+          curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            -d chat_id="${CHAT_ID}" \
+            -d parse_mode="Markdown" \
+            -d text="$TEXT"
