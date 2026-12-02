@@ -12,5 +12,5 @@ jobs:
       - name: Check-in HoYoLAB
         uses: ./
         with:
-          ltuid: ${{ secrets.LTUID }}
-          ltoken: ${{ secrets.LTOKEN }}
+          cookie: ${{ secrets.COOKIE }}
+          genshin: true
